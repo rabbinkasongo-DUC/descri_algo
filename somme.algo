@@ -1,0 +1,45 @@
+ALGORITHM SommeElementsDistincts
+VAR
+    T1, T2 : TABLEAU D'ENTIERS
+ n1, n2 : ENTIER
+ i, j : ENTIER
+ trouve : BOOLEEN
+ somme : ENTIER
+ 
+BEGIN
+    somme := 0
+
+ // 1) Parcourir les éléments de T1
+ POUR i := 1 JUSQU'A n1 FAIRE
+ trouve := FAUX
+
+ // Chercher T1[i] dans T2
+ POUR j := 1 JUSQU'A n2 FAIRE
+ SI (T2[j] = T1[i]) ALORS
+ trouve := VRAI
+ FIN SI
+ FIN POUR
+
+ SI (trouve = FAUX) ALORS
+ somme := somme + T1[i]
+ FIN SI
+ FIN POUR
+
+ // 2) Parcourir les éléments de T2
+ POUR i := 1 JUSQU'A n2 FAIRE
+ trouve := FAUX
+
+ // Chercher T2[i] dans T1
+ POUR j := 1 JUSQU'A n1 FAIRE
+ SI (T1[j] = T2[i]) ALORS
+ trouve := VRAI
+ FIN SI
+ FIN POUR
+ SI (trouve = FAUX) ALORS
+ somme := somme + T2[i]
+ FIN SI
+ FIN POUR
+
+ ECRIRE("Somme des elements distincts = ", somme)
+END
+ 

@@ -1,0 +1,51 @@
+ALGORITHM ProduitEnPoints
+VAR
+    n, i, j : ENTIER // n = nombre de couples de vecteurs
+ taille : ENTIER // taille des vecteurs
+ v1, v2 : TABLEAU DE REELS // vecteurs
+ ps : REEL // produit scalaire
+BEGIN
+     ECRIRE("Combien de couples de vecteurs ?")
+ LIRE(n)
+ 
+ POUR i := 1 JUSQU'A n FAIRE
+ ECRIRE("Taille des vecteurs pour le couple ", i, " :")
+ LIRE(taille)
+
+ // Lecture du vecteur v1
+ POUR j := 1 JUSQU'A taille FAIRE
+ ECRIRE("v1[", j, "] = ")
+ LIRE(v1[j])
+ FIN POUR
+
+ // Lecture du vecteur v2
+ POUR j := 1 JUSQU'A taille FAIRE
+ ECRIRE("v2[", j, "] = ")
+ LIRE(v2[j])
+ FIN POUR
+
+ // Calcul du produit scalaire (procédure)
+ APPELER dot_product(v1, v2, taille, ps)
+
+ // Vérification orthogonalité
+ SI ps = 0 ALORS
+ ECRIRE("Les vecteurs du couple ", i, " sont orthogonaux.")
+ SINON
+ ECRIRE("Les vecteurs du couple ", i, " ne sont pas orthogonaux.")
+ FIN SI
+ FIN POUR
+
+FIN ALGORITHME
+
+// ---------------------
+// Procédure dot_product
+// ---------------------
+PROCÉDURE dot_product(v1, v2 : TABLEAU DE REELS, taille : ENTIER, ps : REEL)
+VAR
+ k : ENTIER
+DEBUT
+ ps := 0
+ POUR k := 1 JUSQU'A taille FAIRE
+ ps := ps + v1[k] * v2[k]
+ FIN POUR
+END
